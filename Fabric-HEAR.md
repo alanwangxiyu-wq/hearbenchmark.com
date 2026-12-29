@@ -19,6 +19,8 @@ We evaluated locally on Apple silicon with the [HEAR 2021.3 tasks at 48 kHz](htt
 
 Our [HEAR API](https://hearbenchmark.com/hear-api.html) adapter uses PyTorch tensors with an MLX scene encoder. It passed [hear-validator](https://github.com/hearbenchmark/hear-validator/tree/8c2cb840f1b47631efd9eec91ea70fdb46045535) locally. We streamed audio into a custom extractor for this implementation. We used the published split files, label vocabulary and seeded packing order, and checked the resulting layout against the kit. We used the [HEAR-Eval-Kit prediction runner](https://github.com/hearbenchmark/hear-eval-kit/tree/855964977238e89dfc76394aa11c37010edb6f20) with the default eight-point search, validation selection and deterministic CPU execution. The local environment used Python 3.12, PyTorch 2.5.1 and Lightning 1.9.5. For scene tasks we omitted unused event-only imports and scorers when loading the score module. The applicable scores, grid and prediction logic were unchanged.
 
+For DCASE 2016 the eight grid trials completed, but the kit's test step looked up the stopping epoch (320) in place of the validation-selected checkpoint (119) under our Lightning version. We restored the selected checkpoint, set Lightning's completed epoch to 119 and reran validation. This reproduced F1 of 0.5721040368 and the selected 250 ms median filter and 125 ms minimum duration. We then ran the kit's test function and separately recomputed onset F1 from the predicted events. This score comes from the resumed test step. The event branch is independent of the scene encoder.
+
 The front end was designed for pitch and developed with knowledge of earlier NSynth results. The two NSynth protocols share 500 test filenames. All shared examples stay in their corresponding split. These results are not independent blind replications. On the 3,560 remaining 50h test filenames the full model classified 3,277 correctly. Only the official full-split metrics are submitted. On 50h a spectral-only control reached 91.82%, so the score reflects substantial contributions from signal processing. Isolated-note classification does not establish music preference prediction or live ensemble quality.
 
 ## Local primary scores
@@ -34,6 +36,7 @@ The table includes every completed task. Scores use the kit's test output or its
 | Speech commands 5h | Accuracy, 1599 / 4890 | 0.326993853 |
 | CREMA-D | Mean accuracy, 5 folds | 0.466658443 |
 | Libricount | Mean accuracy, 5 folds | 0.387412584 |
+| DCASE 2016 | Onset F1 (200 ms), 14 test clips | 0.546987951 |
 
 ## Evaluation data credits
 
@@ -45,3 +48,4 @@ We used the [HEAR task releases and accompanying notices](https://zenodo.org/api
 * [Speech Commands](https://www.tensorflow.org/datasets/catalog/speech_commands) by Pete Warden and contributors, CC BY 4.0.
 * [LibriCount](https://doi.org/10.5281/zenodo.1216072) by Fabian-Robert Stöter, Soumitro Chakrabarty, Emanuël Habets and Bernd Edler, CC BY 4.0.
 * Contains information from [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D) by Cao et al., made available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
+* [DCASE 2016 Task 2](https://dcase.community/challenge2016/task-sound-event-detection-in-synthetic-audio) by the task organizers. The [development](https://archive.org/details/dcase2016_task2_train_dev) and [test](https://archive.org/details/dcase2016_task2_test_public) archives are listed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and CC BY 4.0 in the HEAR notices.
