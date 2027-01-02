@@ -23,6 +23,8 @@ For DCASE 2016 the eight grid trials completed, but the kit's test step looked u
 
 The front end was designed for pitch and developed with knowledge of earlier NSynth results. The two NSynth protocols share 500 test filenames. All shared examples stay in their corresponding split. These results are not independent blind replications. On the 3,560 remaining 50h test filenames the full model classified 3,277 correctly. Only the official full-split metrics are submitted. On 50h a spectral-only control reached 91.82%, so the score reflects substantial contributions from signal processing. Isolated-note classification does not establish music preference prediction or live ensemble quality.
 
+We extended this evaluation with Speech Commands full, Vocal Imitation and VoxLingua107 top 10 using the same frozen encoder, adapter, split definitions and prediction runner. For Vocal Imitation we used only the human imitations. Reference identifiers specify the classes. For VoxLingua107 we used the released speech excerpts. The published folds can share source video identifiers, so this score does not estimate transfer to entirely new sources. We released optimizer buffers after completed fits and discarded model objects for unselected grid points to reduce peak memory. We repeated the Vocal Imitation and VoxLingua107 runs and checked their fold scores from held predictions. We also recomputed Speech Commands full accuracy from the test predictions. The full and 5h variants share all 4,890 test filenames and labels. We extracted features separately from each archive. Only results from this encoder appear here.
+
 ## Local primary scores
 
 The table includes every completed task. Scores use the kit's test output or its unweighted mean over test folds. No overall score is computed.
@@ -37,6 +39,9 @@ The table includes every completed task. Scores use the kit's test output or its
 | CREMA-D | Mean accuracy, 5 folds | 0.466658443 |
 | Libricount | Mean accuracy, 5 folds | 0.387412584 |
 | DCASE 2016 | Onset F1 (200 ms), 14 test clips | 0.546987951 |
+| Speech commands full | Accuracy, 1938 / 4890 | 0.396319032 |
+| Vocal Imitation | Mean mAP, 3 folds, 5,601 examples | 0.041239458 |
+| VoxLingua107 top 10 | Mean accuracy, 5 folds, 972 examples | 0.157393603 |
 
 ## Evaluation data credits
 
@@ -49,3 +54,5 @@ We used the [HEAR task releases and accompanying notices](https://zenodo.org/api
 * [LibriCount](https://doi.org/10.5281/zenodo.1216072) by Fabian-Robert Stöter, Soumitro Chakrabarty, Emanuël Habets and Bernd Edler, CC BY 4.0.
 * Contains information from [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D) by Cao et al., made available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
 * [DCASE 2016 Task 2](https://dcase.community/challenge2016/task-sound-event-detection-in-synthetic-audio) by the task organizers. The [development](https://archive.org/details/dcase2016_task2_train_dev) and [test](https://archive.org/details/dcase2016_task2_test_public) archives are listed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and CC BY 4.0 in the HEAR notices.
+* [Vocal Imitation Set v1.1.3](https://doi.org/10.5281/zenodo.1340763) by Bongjun Kim and Bryan Pardo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+* [VoxLingua107](https://arxiv.org/abs/2011.12998) by Jörgen Valk and Tanel Alumäe, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the HEAR speech task.
